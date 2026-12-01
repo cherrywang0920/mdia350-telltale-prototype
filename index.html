@@ -265,6 +265,9 @@
     font: 700 12px/16px var(--font-sans); letter-spacing: 0; color: var(--paper-0); background: var(--ink-950); padding: 4px 9px; }
   .boat-label.is-on { opacity: 1; }
 
+  .step__bg { font: 400 18px/29px var(--font-serif); margin: 0; max-width: 620px; }
+  .photo-note { font: 400 13px/20px var(--font-sans); color: var(--color-text-muted); margin: 16px 0 0; max-width: 560px; }
+
   /* Text chips: the three boat words, one at a time */
   .chips { display: flex; flex-wrap: wrap; gap: 12px; align-content: flex-start; }
   .chip { font: 800 clamp(28px, 4vw, 44px)/1 var(--font-sans); letter-spacing: -.01em; text-transform: uppercase; background: var(--ink-950); color: var(--paper-50);
@@ -392,7 +395,7 @@ on turning archives into story</div>
           <h2 id="ch2">Experiencing the game</h2>
         </header>
         <div class="reporting"><p>The game features three sites: the Galiano Saltery, the Detention Shed and the railway encampment.</p>
-          <div class="need"><p>We still need a short background on each of the three sites, so readers know what these places were before they explore them.</p><p>The archival photos in this section are public images we found online. We are not sure they are the ones Faith and April worked from, so if they are willing to give advice or share the images they used, we would be happy to update them.</p></div></div>
+          <p class="photo-note">The archival photos in this section are public images we found online. We are not sure they are the ones Faith and April worked from, so if they are willing to give advice or share the images they used, we would be happy to update them.</p></div>
       </div>
       <div class="sites__map" aria-label="Map of the three sites">
         <div class="map" id="sites-map" role="img" aria-label="Map showing the railway camp at Kamloops, the detention shed in Vancouver and Galiano Island."></div>
@@ -407,6 +410,7 @@ on turning archives into story</div>
       <article class="step" id="site-railway" data-today-src="media/today-kamloops.jpg" data-today-note="Kamloops is now a city, and the rail line still runs through downtown along the river." data-today-credit="Photo: Acmacaulay, 2017 · CC BY-SA 4.0" data-today-link="https://commons.wikimedia.org/wiki/File:Downtown-Kamloops-Skyline.jpg" data-today-alt="Downtown Kamloops seen from a hillside, with a rail line running between the buildings and the river." data-lat="50.6745" data-lng="-120.3273" data-zoom="9" data-label="Kamloops" aria-labelledby="site-railway-h">
         <div class="site"><div class="site__icons" aria-hidden="true"><img src="media/site-tracks.svg" alt="" height="72"><img src="media/site-tent.svg" alt="" height="72"></div>
           <h3 id="site-railway-h"><span class="site__num">A</span> The railway encampment <span>CPR camps · 1880s</span></h3></div>
+        <p class="step__bg">A railway construction camp where Chinese migrants lived while they worked on building the railway. Making up almost 3/4ths of the workforce, Chinese labourers faced harsh working conditions and were given the most dangerous tasks.</p>
         <p class="step__where"><span aria-hidden="true">◉</span> On the map: Kamloops, where the 1886 camp photo was taken. Where Telltale’s camp sits is still to confirm.</p>
         
         <div class="gallery">
@@ -469,6 +473,7 @@ on turning archives into story</div>
       <article class="step" id="site-shed" data-today-src="media/today-canada-place.jpg" data-today-note="This stretch of the downtown waterfront is now home to Canada Place and the cruise ship terminal." data-today-credit="Photo: Ian Spence, 2017 · CC BY 3.0" data-today-link="https://commons.wikimedia.org/wiki/File:Canada_Place_(213050673).jpeg" data-today-alt="Canada Place, a pier building with white sail-shaped roofs, on the Vancouver waterfront." data-lat="49.2878" data-lng="-123.1168" data-zoom="14" data-label="Foot of Burrard St." aria-labelledby="site-shed-h">
         <div class="site"><div class="site__icons" aria-hidden="true"><img src="media/site-window.svg" alt="" height="72"><img src="media/site-shed.svg" alt="" height="72"></div>
           <h3 id="site-shed-h"><span class="site__num">B</span> The detention shed <span>Vancouver · 1890–1914</span></h3></div>
+        <p class="step__bg">An immigrant detention facility that held Chinese immigrants while government officials investigated their documents and their backgrounds. Discriminatory immigration policies left many immigrants detained for days or even for whole weeks.</p>
         <p class="step__where"><span aria-hidden="true">◉</span> On the map: the foot of Burrard Street, on today’s waterfront. The 1890 shoreline was different, so the spot is approximate.</p>
         <aside class="fact fact--compact"><p class="fact__fig">1890–1914</p><p class="fact__text">The years Chinese arrivals in Vancouver were held for inspection in a CPR-owned shed at the foot of Burrard Street.</p><p class="fact__src">Source: UBC Library, The Head Tax</p></aside>
         <div class="gallery">
@@ -514,6 +519,7 @@ on turning archives into story</div>
       <article class="step" id="site-saltery" data-today-src="media/today-sturdies-bay.jpg" data-today-note="Sturdies Bay, the bay in Ellen’s 1920s postcard, is now the island’s BC Ferries terminal." data-today-credit="Photo: David Stanley, 2012 · CC BY 2.0" data-today-link="https://commons.wikimedia.org/wiki/File:Sturdies_Bay_Ferry_Terminal_(7743624182).jpg" data-today-alt="A long wooden dock leading to the ferry ramp at Sturdies Bay, with forested hills behind." data-lat="48.9245" data-lng="-123.4255" data-zoom="11" data-label="Galiano Island" aria-labelledby="site-saltery-h">
         <div class="site"><div class="site__icons" aria-hidden="true"><img src="media/site-net.svg" alt="" height="72"><img src="media/site-fish.svg" alt="" height="72"></div>
           <h3 id="site-saltery-h"><span class="site__num">C</span> The herring saltery <span>Galiano Island · 1930s</span></h3></div>
+        <p class="step__bg">A fish processing facility where Japanese Canadians exported cases of salted herring to Asia. The Saltery provided seasonal employment during winter herring season, however it eventually closed down as the government seized control of the site and the forced displacement of Japanese Canadians soon followed.</p>
         <p class="step__where"><span aria-hidden="true">◉</span> On the map: Galiano Island. The saltery’s exact site is still to confirm.</p>
         
         <div class="gallery">
