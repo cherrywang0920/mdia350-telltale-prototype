@@ -268,6 +268,11 @@
   .step__bg { font: 400 18px/29px var(--font-serif); margin: 0; max-width: 620px; }
   .photo-note { font: 400 13px/20px var(--font-sans); color: var(--color-text-muted); margin: 16px 0 0; max-width: 560px; }
 
+  /* Top and bottom banners: white panels with cut-out lettering, set on ink so the text reads dark */
+  .site-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 60; background: var(--ink-950); line-height: 0; }
+  .site-banner img, .site-footer img { display: block; width: 100%; height: auto; }
+  .site-footer { background: var(--ink-950); line-height: 0; }
+
   /* Text chips: the three boat words, one at a time */
   .chips { display: flex; flex-wrap: wrap; gap: 12px; align-content: flex-start; }
   .chip { font: 800 clamp(28px, 4vw, 44px)/1 var(--font-sans); letter-spacing: -.01em; text-transform: uppercase; background: var(--ink-950); color: var(--paper-50);
@@ -328,6 +333,7 @@
 </style>
 </head>
 <body>
+<header class="site-banner"><img src="media/banner-top.png" width="1920" height="118" alt="Media Environments"></header>
 <div class="vinyl-wrap">
   <button class="vinyl" type="button" aria-pressed="true" aria-label="Sound is on. Turn sound off" title="Sound on">
     <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -720,6 +726,8 @@ on turning archives into story</div>
     <p class="end-note c-left">Narrative: Sophia. Media: Ellen. Design and code: Cherry. Sounds from Freesound: “gu_zhong_gong_yuan_3” by rasfrecci_w_donna (CC0), “the sound of the old railway cables front” by CRAFTCREST.com (CC BY 4.0), “Soft ocean waves sounds” by kapilkant (CC0).</p>
   </section>
 </main>
+
+<footer class="site-footer"><img src="media/banner-bottom.png" width="1920" height="1080" loading="lazy" alt="About this project"></footer>
 
 <script>
 /* ?chapter=1 skips the opening (used for report screenshots) */
@@ -1194,6 +1202,20 @@ document.querySelectorAll('.step').forEach((step) => {
   addEventListener('scroll', () => { overPrint = document.elementFromPoint(x, y)?.closest('.print') || null; }, { passive: true });
   document.addEventListener('mouseleave', () => { inWindow = false; show(); });
   document.addEventListener('mouseenter', () => { inWindow = true; show(); });
+})();
+
+/* ===== Top banner: shown first, fades out as soon as the reader starts scrolling ===== */
+(() => {
+  const b = document.querySelector('.site-banner'); if (!b) return;
+  let raf = 0;
+  const tick = () => {
+    raf = 0;
+    const o = Math.max(0, 1 - scrollY / 220);
+    b.style.opacity = o.toFixed(3);
+    b.style.visibility = o === 0 ? 'hidden' : 'visible';
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  tick();
 })();
 
 /* ===== Text chips: the boat words appear one at a time ===== */
