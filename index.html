@@ -255,6 +255,16 @@
   }
   @media (prefers-reduced-motion: reduce) { .frag { transform: none !important; opacity: 1 !important; } }
 
+  /* Boat cursor: a small red boat (the Hong Kong Harbour boats); text parts around it like water */
+  html.has-boat, html.has-boat * { cursor: none !important; }
+  .boat { position: fixed; left: 0; top: 0; z-index: 100; width: 36px; height: 28px; margin: -16px 0 0 -18px; pointer-events: none; opacity: 0; transition: opacity 150ms; will-change: transform; }
+  .boat.is-on { opacity: 1; }
+  .boat svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .w { display: inline-block; will-change: transform; }
+  .boat-label { position: fixed; left: 0; top: 0; z-index: 101; pointer-events: none; white-space: nowrap; opacity: 0; transition: opacity 150ms;
+    font: 700 12px/16px var(--font-sans); letter-spacing: 0; color: var(--paper-0); background: var(--ink-950); padding: 4px 9px; }
+  .boat-label.is-on { opacity: 1; }
+
   /* Text chips: the three boat words, one at a time */
   .chips { display: flex; flex-wrap: wrap; gap: 12px; align-content: flex-start; }
   .chip { font: 800 clamp(28px, 4vw, 44px)/1 var(--font-sans); letter-spacing: -.01em; text-transform: uppercase; background: var(--ink-950); color: var(--paper-50);
@@ -406,7 +416,7 @@ on turning archives into story</div>
               <div class="print__card">
                 <div class="print__face print__front"><img src="media/railway-life-tc2.jpg" width="900" height="754" loading="lazy" alt="Tents and wooden shelters beside a railway track in a forested valley, with workers among the tents."></div>
                 <div class="print__face print__back" id="back-101" aria-hidden="true">
-                  <p class="print__back-tag">Back of print · notes</p><p class="print__note">A railway camp beside the track, with tents and cooking shelters.</p><p class="print__note">Holding archive: to confirm. Ellen found it through The Critical Thinking Consortium.</p><p class="print__note">Why it is here: it shows the kind of camp Telltale’s railway site is built around.</p>
+                  <p class="print__back-tag">Source</p><p class="print__note">The Critical Thinking Consortium, “Chinese Canadian life on the railway”</p>
                   <div class="print__foot"><a class="print__link" href="https://share.google/85bj2YAkPP3ipnL4A" target="_blank" rel="noopener" tabindex="-1">→ View source</a><span class="print__hint">Click to flip back</span></div>
                 </div>
               </div>
@@ -422,7 +432,7 @@ on turning archives into story</div>
               <div class="print__card">
                 <div class="print__face print__front"><img src="media/railway-camp-kamloops-1886.jpg" width="642" height="478" loading="lazy" alt="A row of canvas tents along a dirt road beside railway tracks, with low hills in the distance."></div>
                 <div class="print__face print__back" id="back-102" aria-hidden="true">
-                  <p class="print__back-tag">Back of print · notes</p><p class="print__note">A labourers’ camp of canvas tents next to the CPR line at Kamloops, 1886.</p><p class="print__note">Holding archive: to confirm.</p><p class="print__note">Why it is here: the tents and the track are the two things Ellen drew for this site.</p>
+                  <p class="print__back-tag">Source</p><p class="print__note">Gold Trails &amp; Ghost Towns (2023), “Canadian Pacific Railway Chinese labourers camp in Kamloops 1886”</p>
                   <div class="print__foot"><a class="print__link" href="https://share.google/YprTDVGHEWB1bqjNf" target="_blank" rel="noopener" tabindex="-1">→ View source</a><span class="print__hint">Click to flip back</span></div>
                 </div>
               </div>
@@ -438,7 +448,7 @@ on turning archives into story</div>
               <div class="print__card">
                 <div class="print__face print__front"><img src="gn-track-gang-rbcm-d-07548.jpg" width="1200" height="664" loading="lazy" alt="A large group of men in work clothes and hats posing on a railway track in a forest clearing."></div>
                 <div class="print__face print__back" id="back-103" aria-hidden="true">
-                  <p class="print__back-tag">Back of print · notes</p><p class="print__note">Often shared online as a photo of Chinese CPR workers.</p><p class="print__note">The Royal BC Museum catalogue identifies it as a Great Northern Railway track gang, c. 1884.</p><p class="print__note">Why it is here: our captions follow the catalogue, not the caption a photo picked up online.</p>
+                  <p class="print__back-tag">Source</p><p class="print__note">Royal BC Museum · D-07548</p>
                   <div class="print__foot"><a class="print__link" href="https://cumberlandhistory.ca/asset/great-northern-railways-track-gang/" target="_blank" rel="noopener" tabindex="-1">→ View source</a><span class="print__hint">Click to flip back</span></div>
                 </div>
               </div>
@@ -468,7 +478,7 @@ on turning archives into story</div>
               <div class="print__card">
                 <div class="print__face print__front"><img src="detention-shed-cva-153-2.jpg" width="480" height="341" loading="lazy" alt="A long two-storey wooden building with a gabled roof and three dormers, raised on wooden pilings over mudflats at the water’s edge."></div>
                 <div class="print__face print__back" id="back-104" aria-hidden="true">
-                  <p class="print__back-tag">Back of print · notes</p><p class="print__note">The CPR-owned shed where Chinese arrivals were held for inspection, 1890–1914.</p><p class="print__note">City of Vancouver Archives · CVA 153-2</p><p class="print__note">One of Telltale’s three sites.</p>
+                  <p class="print__back-tag">Source</p><p class="print__note">City of Vancouver Archives · CVA 153-2</p>
                   <div class="print__foot"><a class="print__link" href="https://searcharchives.vancouver.ca/" target="_blank" rel="noopener" tabindex="-1">→ View source</a><span class="print__hint">Click to flip back</span></div>
                 </div>
               </div>
@@ -484,7 +494,7 @@ on turning archives into story</div>
               <div class="print__card">
                 <div class="print__face print__front"><img src="media/detention-hospital-search.jpg" width="668" height="459" loading="lazy" alt="Wooden shacks and lean-tos among trees, with a tall pole in the foreground."></div>
                 <div class="print__face print__back" id="back-105" aria-hidden="true">
-                  <p class="print__back-tag">Back of print · notes</p><p class="print__note">Ellen found this while researching the detention hospital (2025 article).</p><p class="print__note">What it shows, when, and where it is held all need confirming before it goes in.</p>
+                  <p class="print__back-tag">Source</p><p class="print__note">“Vancouver Chinese detention hospital history” (2025)</p>
                   <div class="print__foot"><a class="print__link" href="https://share.google/aVQjWDBdDZ80CZ4SU" target="_blank" rel="noopener" tabindex="-1">→ View source</a><span class="print__hint">Click to flip back</span></div>
                 </div>
               </div>
@@ -513,7 +523,7 @@ on turning archives into story</div>
               <div class="print__card">
                 <div class="print__face print__front"><img src="media/galiano-sturdies-bay-1920s.jpg" width="690" height="444" loading="lazy" alt="A postcard view of a small post office building, a car and people walking toward a long dock on a bay."></div>
                 <div class="print__face print__back" id="back-106" aria-hidden="true">
-                  <p class="print__back-tag">Back of print · notes</p><p class="print__note">Galiano Island around the time of the saltery. It is not the saltery itself.</p><p class="print__note">The title and date are printed on the postcard.</p><p class="print__note">Holding archive: to confirm.</p>
+                  <p class="print__back-tag">Source</p><p class="print__note">Heritage Galiano Island postcard, via “Historical Galiano Island photographs shared” (2019)</p>
                   <div class="print__foot"><a class="print__link" href="https://share.google/0r2ohw8RVLsL6jEtj" target="_blank" rel="noopener" tabindex="-1">→ View source</a><span class="print__hint">Click to flip back</span></div>
                 </div>
               </div>
@@ -529,7 +539,7 @@ on turning archives into story</div>
               <div class="print__card">
                 <div class="print__face print__front"><img src="media/galiano-whaler-bay-house.jpg" width="416" height="280" loading="lazy" alt="A low house among tall trees on the shore of a bay, with a wooden walkway along the water."></div>
                 <div class="print__face print__back" id="back-107" aria-hidden="true">
-                  <p class="print__back-tag">Back of print · notes</p><p class="print__note">A house on Whaler Bay, from an article asking about its history.</p><p class="print__note">Date and holding archive: to confirm.</p>
+                  <p class="print__back-tag">Source</p><p class="print__note">“What is the history of this Whaler Bay house on Galiano Island?” (2013)</p>
                   <div class="print__foot"><a class="print__link" href="https://share.google/00PMGPNqLEaGNBFbE" target="_blank" rel="noopener" tabindex="-1">→ View source</a><span class="print__hint">Click to flip back</span></div>
                 </div>
               </div>
@@ -1065,6 +1075,120 @@ document.querySelectorAll('.step').forEach((step) => {
   };
   const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); tick();
+})();
+
+/* ===== Boat cursor: follows the mouse, faces where it is going; words near it part like water ===== */
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;     // mouse only; touch keeps its normal behaviour
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const boat = document.createElement('div');
+  boat.className = 'boat'; boat.setAttribute('aria-hidden', 'true');
+  boat.innerHTML = `<svg viewBox="0 0 36 28">
+    <path d="M1 20.5 q2 -1.4 4 0 M0 24 q2 -1.4 4 0" fill="none" stroke="#A92E1C" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+    <path d="M17 3 L17 18" stroke="#23140E" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M17.6 3.5 Q27 6.5 28 16.5 L17.6 16.5 Z" fill="#FCFAF6" stroke="#A92E1C" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M18 8 L25.5 8.6 M18 12.2 L27.3 12.6" stroke="#A92E1C" stroke-width="1"/>
+    <path d="M4 18 L35 18 L30.5 25 Q19 27.5 8.5 25 Z" fill="#A92E1C" stroke="#FCFAF6" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M10 21.5 L27 21.5" stroke="#FCFAF6" stroke-width=".8" opacity=".7"/>
+  </svg>`;
+  document.body.appendChild(boat);
+  const label = document.createElement('div');            // hint that follows the boat over a photo
+  label.className = 'boat-label'; label.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(label);
+  document.documentElement.classList.add('has-boat');
+
+  const TEXT = '.reporting p, .lede, .need p, .subhead';
+  // no cursor at all while the title frame is on screen; the boat appears once the story starts
+  const stage = document.querySelector('.stage');
+  const inTitle = () => !!stage && stage.offsetParent !== null && stage.getBoundingClientRect().bottom > innerHeight * 0.98;
+  let inWindow = true;
+  let overPrint = null;
+  const show = () => {
+    const on = seen && inWindow && !inTitle();
+    boat.classList.toggle('is-on', on);
+    label.classList.toggle('is-on', on && !!overPrint);
+    if (overPrint) label.textContent = overPrint.classList.contains('is-flipped') ? 'Click to flip back' : 'Click to see the source';
+  };
+  const R = 78;                                   // how far the wake reaches, in px
+  let x = -200, y = -200, svx = 0, svy = 0, seen = false, speed = 0, face = 1, tilt = 0, raf = 0;
+  const active = new Set();
+
+  // wrap each word in a span the first time the boat reaches a paragraph (links and italics stay intact)
+  const split = (el) => {
+    if (el.dataset.split) return; el.dataset.split = '1';
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const n of nodes) {
+      const parts = n.textContent.split(/(\s+)/); if (parts.length < 2 && !parts[0].trim()) continue;
+      const frag = document.createDocumentFragment();
+      for (const part of parts) {
+        if (!part) continue;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
+        const w = document.createElement('span'); w.className = 'w'; w.textContent = part; w._t = [0, 0]; frag.appendChild(w);
+      }
+      n.parentNode.replaceChild(frag, n);
+    }
+  };
+
+  const tick = () => {
+    raf = 0;
+    speed = speed * 0.85 + Math.hypot(svx, svy) * 0.15;
+    if (Math.abs(svx) > 1.5) face = svx > 0 ? 1 : -1;             // smoothed, so the boat doesn't flicker round
+    const want = Math.max(-16, Math.min(16, svy * 1.4));
+    svx *= 0.8; svy *= 0.8;
+    tilt += (want - tilt) * 0.18;
+    boat.style.transform = `translate(${x}px, ${y}px) scaleX(${face}) rotate(${(tilt * face).toFixed(1)}deg)`;
+    label.style.transform = `translate(${x + 22}px, ${y + 14}px)`;
+    show();
+
+    let moving = Math.abs(want - tilt) > 0.2 || speed > 0.3 || Math.abs(svx) > 0.05 || Math.abs(svy) > 0.05;
+    if (!calm) {
+      for (const el of active) {
+        const box = el.getBoundingClientRect();
+        const near = x > box.left - R && x < box.right + R && y > box.top - R && y < box.bottom + R;
+        const words = el.querySelectorAll('.w');
+        const rects = [...words].map((w) => w.getBoundingClientRect());      // read everything first, then write
+        let still = true;
+        words.forEach((w, i) => {
+          const r = rects[i], t = w._t || (w._t = [0, 0]);
+          const cx = r.left + r.width / 2 - t[0], cy = r.top + r.height / 2 - t[1];
+          let gx = 0, gy = 0;
+          if (near) {
+            const dx = cx - x, dy = cy - y, d = Math.hypot(dx, dy) || 1;
+            if (d < R) {
+              const k = (1 - d / R) ** 2 * (5 + Math.min(speed, 24) * 0.35);   // stronger when the boat moves faster
+              gx = (dx / d) * k; gy = (dy / d) * k * 1.3;
+            }
+          }
+          t[0] += (gx - t[0]) * 0.18; t[1] += (gy - t[1]) * 0.18;          // ease out, then drift back
+          if (Math.abs(t[0]) < 0.05 && Math.abs(t[1]) < 0.05 && !gx && !gy) { t[0] = 0; t[1] = 0; w.style.transform = ''; }
+          else { still = false; w.style.transform = `translate(${t[0].toFixed(2)}px, ${t[1].toFixed(2)}px)`; }
+        });
+        if (still && !near) active.delete(el);
+        else moving = true;
+      }
+    }
+    if (moving) raf = requestAnimationFrame(tick);
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    if (seen) { svx = svx * 0.6 + (e.clientX - x) * 0.4; svy = svy * 0.6 + (e.clientY - y) * 0.4; }
+    seen = true; x = e.clientX; y = e.clientY;
+    overPrint = document.elementFromPoint(x, y)?.closest('.print') || null;
+    show();
+    if (!calm) {
+      const el = document.elementFromPoint(x, y)?.closest(TEXT);
+      if (el) { split(el); active.add(el); }
+    }
+    go();
+  }, { passive: true });
+  addEventListener('scroll', go, { passive: true });
+  document.addEventListener('click', () => requestAnimationFrame(show));
+  addEventListener('scroll', () => { overPrint = document.elementFromPoint(x, y)?.closest('.print') || null; }, { passive: true });
+  document.addEventListener('mouseleave', () => { inWindow = false; show(); });
+  document.addEventListener('mouseenter', () => { inWindow = true; show(); });
 })();
 
 /* ===== Text chips: the boat words appear one at a time ===== */
