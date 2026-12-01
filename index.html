@@ -227,6 +227,34 @@
     background: linear-gradient(to top right, transparent calc(50% - .6px), var(--ink-300) 50%, transparent calc(50% + .6px)),
                 linear-gradient(to bottom right, transparent calc(50% - .6px), var(--ink-300) 50%, transparent calc(50% + .6px)); }
 
+  /* Faith and April's own images: shown whole, no effects */
+  .telltale-image { margin: 0; align-self: start; }
+  .telltale-image img { display: block; width: 100%; height: auto; }
+  .telltale-image a { color: inherit; }
+
+  /* Format: text and Telltale images alternate sides; images drift gently (desktop) */
+  .pair { display: grid; gap: 24px; }
+  .pair__text .subhead { margin: 0 0 16px; }
+  @media (min-width: 1024px) {
+    .pair { grid-template-columns: repeat(12, 1fr); column-gap: var(--col-gap); align-items: center; }
+    .pair__text { grid-column: 1 / 7; grid-row: 1; }
+    .pair .telltale-image { grid-column: 8 / 13; grid-row: 1; }
+    .pair--flip .pair__text { grid-column: 7 / 13; }
+    .pair--flip .telltale-image { grid-column: 1 / 6; }
+    .pair .telltale-image { align-self: center; }
+  }
+
+  /* Process: the paragraphs start scattered and come together into one column as you scroll */
+  .gather { display: flex; flex-direction: column; gap: 56px; }
+  .frag .subhead { margin: 0 0 14px; }
+  .annotation--inline { margin-top: 24px; }
+  @media (min-width: 1024px) {
+    .frag { width: min(680px, 52%); margin: 0 auto; --t: 1;
+      transform: translate(calc(var(--x) * (1 - var(--t))), calc(var(--y) * (1 - var(--t)))) rotate(calc(var(--r) * (1 - var(--t))));
+      opacity: calc(.5 + .5 * var(--t)); will-change: transform; }
+  }
+  @media (prefers-reduced-motion: reduce) { .frag { transform: none !important; opacity: 1 !important; } }
+
   /* Text chips: the three boat words, one at a time */
   .chips { display: flex; flex-wrap: wrap; gap: 12px; align-content: flex-start; }
   .chip { font: 800 clamp(28px, 4vw, 44px)/1 var(--font-sans); letter-spacing: -.01em; text-transform: uppercase; background: var(--ink-950); color: var(--paper-50);
@@ -333,8 +361,8 @@ on turning archives into story</div>
 <main class="chapter">
 
   <section class="grid ch" aria-label="Introduction">
-    <p class="lede c-lede">Artists and researchers April Liu and Faith Moosang are in the process of developing a game that brings to life dying histories of Chinese Canadians.</p>
-    <div class="reporting c-left"><p>The interactive storytelling game, <cite>Telltale</cite>, combines 3D virtual reality spaces with a choose-your-own-adventure format where players get to make choices for their character that reflect the experiences and moral dilemmas of early Chinese Canadians. <cite>Telltale</cite> recreates three disappeared sites that held integral histories worth remembering.</p></div>
+    <p class="lede c-lede">Artists and researchers April Liu and Faith Moosang are in the process of developing an interactive storyworld that brings to life dying histories of Chinese Canadians.</p>
+    <div class="reporting c-left"><p>The interactive storytelling narrative, <cite>Telltale</cite>, combines 3D virtual reality spaces with a choose-your-own-adventure format where players get to make choices for their character that reflect the experiences and moral dilemmas of early Chinese Canadians. <cite>Telltale</cite> recreates three disappeared sites that held integral histories worth remembering.</p></div>
   </section>
 
   <section class="grid ch" aria-labelledby="ch1">
@@ -351,10 +379,10 @@ on turning archives into story</div>
       <div class="sites__intro">
         <header class="marker">
           <div class="marker__row"><p class="marker__num" aria-hidden="true">02</p><span class="marker__rule"></span></div>
-          <h2 id="ch2">Playing the game</h2>
+          <h2 id="ch2">Experiencing the game</h2>
         </header>
         <div class="reporting"><p>The game features three sites: the Galiano Saltery, the Detention Shed and the railway encampment.</p>
-          <div class="need"><p><mark class="unsure">We still need a short background on each of the three sites, so readers know what these places were before they explore them.</mark></p><p><mark class="unsure">The archival photos in this section are public images we found online. We are not sure they are the ones Faith and April worked from, so if they are willing to give advice or share the images they used, we would be happy to update them.</mark></p></div></div>
+          <div class="need"><p>We still need a short background on each of the three sites, so readers know what these places were before they explore them.</p><p>The archival photos in this section are public images we found online. We are not sure they are the ones Faith and April worked from, so if they are willing to give advice or share the images they used, we would be happy to update them.</p></div></div>
       </div>
       <div class="sites__map" aria-label="Map of the three sites">
         <div class="map" id="sites-map" role="img" aria-label="Map showing the railway camp at Kamloops, the detention shed in Vancouver and Galiano Island."></div>
@@ -468,7 +496,6 @@ on turning archives into story</div>
           </figure>
         </div>
         <div class="thumbs" role="group" aria-label="More photos from this site"><button class="thumb" type="button" aria-pressed="true" data-show="shed-1" aria-label="Show: Chinese Detention Shed, foot of Burrard Street, Vancouver, 1890."><img src="detention-shed-cva-153-2.jpg" alt=""></button><button class="thumb" type="button" aria-pressed="false" data-show="shed-2" aria-label="Show: Photograph found while researching the detention hospital."><img src="media/detention-hospital-search.jpg" alt=""></button><span class="thumbs__count">2 photos</span></div>
-        <div class="need need--media"><div class="need__frame" aria-hidden="true"></div><p><mark class="unsure">If Faith and April are comfortable sharing it, the detention shed blueprint would let readers see how the building was laid out.</mark></p></div>
       <figure class="today today--inline">
           <img src="media/today-canada-place.jpg" width="960" height="638" loading="lazy" alt="Canada Place, a pier building with white sail-shaped roofs, on the Vancouver waterfront.">
           <figcaption><span class="today__label">Today</span> This stretch of the downtown waterfront is now home to Canada Place and the cruise ship terminal. <a class="today__credit" href="https://commons.wikimedia.org/wiki/File:Canada_Place_(213050673).jpeg" target="_blank" rel="noopener">Photo: Ian Spence, 2017 · CC BY 3.0</a></figcaption>
@@ -514,7 +541,6 @@ on turning archives into story</div>
           </figure>
         </div>
         <div class="thumbs" role="group" aria-label="More photos from this site"><button class="thumb" type="button" aria-pressed="true" data-show="gal-1" aria-label="Show: Early post office and dock, Sturdies Bay, Galiano Island, c. 1920s."><img src="media/galiano-sturdies-bay-1920s.jpg" alt=""></button><button class="thumb" type="button" aria-pressed="false" data-show="gal-2" aria-label="Show: A house at Whaler Bay, Galiano Island."><img src="media/galiano-whaler-bay-house.jpg" alt=""></button><span class="thumbs__count">2 photos</span></div>
-        <div class="need need--media"><div class="need__frame" aria-hidden="true"></div><p><mark class="unsure">We are still looking for a photograph of the herring saltery itself, so readers can see the site as it was, not only the island around it.</mark></p></div>
       <p class="sound-note"><span aria-hidden="true">♪</span> In this section you hear “Soft ocean waves sounds” by kapilkant, Freesound, CC0.</p>
       <figure class="today today--inline">
           <img src="media/today-sturdies-bay.jpg" width="960" height="720" loading="lazy" alt="A long wooden dock leading to the ferry ramp at Sturdies Bay, with forested hills behind.">
@@ -524,7 +550,7 @@ on turning archives into story</div>
       </div>
     </div>
   
-    <div class="reporting c-left play"><p>The player encounters these sites through the first-person perspective of a Chinese Canadian character of their choosing. They make decisions that determine the outcome of the character’s life, whether they thrive, get deported, make it rich, survive or die. Progressing through the journey, they collect archival material that are digital recreations of archives that Liu and Moosang had uncovered through their research.</p><p>You start off in the Hong Kong Harbour where you decide on which boat to embark to get to Canada. Each boat has a word rooted in emotion: <mark class="unsure">love, duty, adventure…</mark></p></div>
+    <div class="reporting c-left play"><p>The player encounters these sites through the first-person perspective of a Chinese Canadian character of their choosing. They make decisions that determine the outcome of the character’s life, whether they thrive, get deported, make it rich, survive or die. Progressing through the journey, they collect archival material that are digital recreations of archives that Liu and Moosang had uncovered through their research.</p><p>You start off in the Hong Kong Harbour where you decide on which boat to embark to get to Canada. Each boat has a word rooted in emotion: love, duty, adventure…</p></div>
     <div class="chips c-right" aria-label="The boat words">
       <span class="chip">Love</span><span class="chip chip--red">Duty</span><span class="chip">Adventure</span>
     </div>
@@ -561,17 +587,28 @@ on turning archives into story</div>
   </section>
 
   <section class="grid ch" aria-label="Process, continued">
-    <h3 class="subhead c-left">The small details</h3>
-    <div class="reporting c-left"><p>Liu and Moosang are meticulous about researching even the small details for the narrative to have a strong basis of actual events. In <cite>Telltale</cite>, one of the characters <mark class="unsure">meets with Dr. Sun Yat-sen and Liu and Moosang researched where he was during the time of the story and adjusted the narrative to fit.</mark> Every aspect of the narrative is accounted for and researched to be as accurate as possible such as how long the boat journey takes from Coal Harbour to Galiano.</p></div>
-    <h3 class="subhead c-left">Filling in the gaps</h3>
-    <div class="reporting c-left"><p>While so much research had been collected to piece together these stories, there are still many gaps of information lost to history. Liu and Moosang fictionalize some aspects to mitigate some of these gaps. As experts in these spaces through years of research, they are able to fill in the gaps through extrapolating and connecting the pieces together in a plausible manner.</p></div>
-    <h3 class="subhead c-left"><cite>Telltale</cite>’s storytelling style</h3>
-    <div class="reporting c-left"><p>Some of these gaps are intentionally left open for the audience to fill in through their own imagination. Liu and Moosang employ a dreamlike, poetic aesthetic that places emotion at the heart of the narrative and allows for ambiguity. Some things, they choose not to show, <mark class="unsure">leaving the audience simply looking at the suggestion of something there.</mark></p></div>
-    <h3 class="subhead c-left">How we understand history</h3>
-    <div class="reporting c-left"><p>They tie choice back to how we understand history. There is no complete, objective history that exists; we all see little fragments and different sections that come nowhere close to allowing us to understand the entire scope of it. Yet, we fill in the gaps and come up with our own interpretation of history.</p></div>
-    <h3 class="subhead c-left">What’s important stays factual</h3>
-    <div class="reporting c-left"><p>While the lines between fiction and history are blurred through this game, there are elements that Liu and Moosang strictly ensured would not be fiction. Language, dialogue, historical events and clothing had to be specific to the time period, so with the social relations and hierarchies between people. Together, these details establish the cultural and historical context in which the narrative unfolds.</p></div>
-    <aside class="annotation c-right" data-speed="0.9"><p class="annotation__label">Never fiction</p><p class="annotation__text">Language · dialogue · historical events · clothing · social relations and hierarchies</p></aside>
+    <div class="gather c-full">
+      <div class="frag" style="--x:-200px; --r:-2.5deg; --y:10px">
+        <h3 class="subhead">The small details</h3>
+        <div class="reporting"><p>Liu and Moosang are meticulous about researching even the small details for the narrative to have a strong basis of actual events. In <cite>Telltale</cite>, one of the characters meets with Dr. Sun Yat-sen and Liu and Moosang researched where he was during the time of the story and adjusted the narrative to fit. Every aspect of the narrative is accounted for and researched to be as accurate as possible such as how long the boat journey takes from Coal Harbour to Galiano.</p></div>
+      </div>
+      <div class="frag" style="--x:230px; --r:2deg; --y:-14px">
+        <h3 class="subhead">Filling in the gaps</h3>
+        <div class="reporting"><p>While so much research had been collected to piece together these stories, there are still many gaps of information lost to history. Liu and Moosang fictionalize some aspects to mitigate some of these gaps. As experts in these spaces through years of research, they are able to fill in the gaps through extrapolating and connecting the pieces together in a plausible manner.</p></div>
+      </div>
+      <div class="frag" style="--x:-140px; --r:-1.5deg; --y:8px">
+        <h3 class="subhead"><cite>Telltale</cite>’s storytelling style</h3>
+        <div class="reporting"><p>Some of these gaps are intentionally left open for the audience to fill in through their own imagination. Liu and Moosang employ a dreamlike, poetic aesthetic that places emotion at the heart of the narrative and allows for ambiguity. Some things, they choose not to show, leaving the audience simply looking at the suggestion of something there.</p></div>
+      </div>
+      <div class="frag" style="--x:210px; --r:2.5deg; --y:-10px">
+        <h3 class="subhead">How we understand history</h3>
+        <div class="reporting"><p>They tie choice back to how we understand history. There is no complete, objective history that exists; we all see little fragments and different sections that come nowhere close to allowing us to understand the entire scope of it. Yet, we fill in the gaps and come up with our own interpretation of history.</p></div>
+      </div>
+      <div class="frag" style="--x:-170px; --r:-2deg; --y:12px">
+        <h3 class="subhead">What’s important stays factual</h3>
+        <div class="reporting"><p>While the lines between fiction and history are blurred through the immersive storytelling, there are elements that Liu and Moosang strictly ensured would not be fiction. Language, dialogue, historical events and clothing had to be specific to the time period, so with the social relations and hierarchies between people. Together, these details bring together the cultural and historical context in which the narrative unfolds.</p></div>
+      </div>
+    </div>
   </section>
 
   <section class="grid ch" aria-labelledby="ch4">
@@ -579,18 +616,46 @@ on turning archives into story</div>
       <div class="marker__row"><p class="marker__num" aria-hidden="true">04</p><span class="marker__rule"></span></div>
       <h2 id="ch4">Format</h2>
     </header>
-    <h3 class="subhead c-left">Revitalizing historical records</h3>
-    <div class="reporting c-left"><p>Historical recounts are often dry. It reduces people into flat characters and fails to capture what makes them people: motivations, emotions, relationships, fears. Through a VR world, the first-person lens it’s viewed through, and agency in the narrative, the player get to walk in these people’s shoes and learn about the experience of early Chinese Canadians through empathy.</p><p>The player feels the exclusion from society and the Canadian government blocking their friends, family and people from coming in. They feel the sentiments directly and make decisions that align with the motivations of many of the Chinese Canadians at this time: fighting to keep their business running and struggling to support their family.</p></div>
-    <div class="need need--media c-right"><div class="need__frame" aria-hidden="true"></div><p><mark class="unsure">With Faith and April’s permission, a short clip or still from <cite>Telltale</cite> would let readers see the world this chapter describes.</mark></p></div>
-    <h3 class="subhead c-left">Emotional connection to archives</h3>
-    <div class="reporting c-left"><p>Through this project, Liu and Moosang aim to show what archives can do. They tie real archives to the story and give them emotional weight, they allow the audience to learn more about these archives at the end of the story. Knowing that these materials each have a story and people had emotional connections with them, as well as the viewer empathizing with that firsthand, Liu and Moosang hope it would allow <cite>Telltale</cite> to be a gateway to learning more about archives and the stories behind them.</p></div>
-    <div class="need need--media c-right"><div class="need__frame" aria-hidden="true"></div><p><mark class="unsure">If Faith and April are comfortable sharing them, any images, archival materials or behind-the-scenes pieces connected to <cite>Telltale</cite> would help show how the story leads back to the real records.</mark></p></div>
-    <h3 class="subhead c-left">Bringing history to life</h3>
-    <div class="reporting c-left"><p><cite>Telltale</cite> pushes technology to its limits, exploring what can and can’t be done. Liu and Moosang believe in the potential for <cite>Telltale</cite>’s format to be used as a model for archives and educational organizations, museums, cultural groups, and communities trying to keep their histories alive. Many of these histories are dying because they have been marginalized and are incredibly fragmented and Liu and Moosang’s solution is to let the audience personally live it out. <cite>Telltale</cite> meets the audience where they’re at simply by putting a character in their hands and giving them a sense of what it was like to be them.</p></div>
-    <div class="need need--media c-right"><div class="need__frame" aria-hidden="true"></div><p><mark class="unsure">With Faith and April’s permission, an image of one of <cite>Telltale</cite>’s characters would show readers whose shoes they step into.</mark></p></div>
-    <h3 class="subhead c-left">A personal connection to history</h3>
-    <div class="reporting c-left"><p>Liu and Moosang hope to evoke in the audience a deep, personal connection to these histories. They have poured so much passion and care in creating <cite>Telltale</cite> and they hope that the audience would feel even a fraction of their excitement, curiosity and wonder when making these discoveries.</p></div>
-    <div class="need need--media c-right"><div class="need__frame" aria-hidden="true"></div><p><mark class="unsure">If Faith and April would like to be pictured, a photo of them at work would put the makers beside what they made.</mark></p></div>
+    <div class="pair c-full">
+      <div class="pair__text">
+        <h3 class="subhead">Revitalizing historical records</h3>
+        <div class="reporting"><p>Historical recounts are often dry. It reduces people into flat characters and fails to capture what makes them people: motivations, emotions, relationships, fears. Through a VR world, the first-person lens it’s viewed through, and agency in the narrative, the player get to walk in these people’s shoes and learn about the experience of early Chinese Canadians through empathy.</p><p>The player feels the exclusion from society and the Canadian government blocking their friends, family and people from coming in. They feel the sentiments directly and make decisions that align with the motivations of many of the Chinese Canadians at this time: fighting to keep their business running and struggling to support their family.</p></div>
+      </div>
+      <figure class="telltale-image" data-speed="0.92">
+      <img src="media/telltale/583.png" alt="An image from Telltale by Faith Moosang and April Liu." loading="lazy">
+      <figcaption class="caption"><p class="caption__credit">Image: Faith Moosang and April Liu, <cite>Telltale</cite> · <a href="https://april-liu.com/573-2/" target="_blank" rel="noopener">april-liu.com</a></p></figcaption>
+    </figure>
+    </div>
+    <div class="pair c-full pair--flip">
+      <div class="pair__text">
+        <h3 class="subhead">Emotional connection to archives</h3>
+        <div class="reporting"><p>Through this project, Liu and Moosang aim to show what archives can do. They tie real archives to the story and give them emotional weight, they allow the audience to learn more about these archives at the end of the story. Knowing that these materials each have a story and people had emotional connections with them, as well as the viewer empathizing with that firsthand, Liu and Moosang hope it would allow <cite>Telltale</cite> to be a gateway to learning more about archives and the stories behind them.</p></div>
+      </div>
+      <figure class="telltale-image" data-speed="1.08">
+      <img src="media/telltale/586.webp" alt="An image from Telltale by Faith Moosang and April Liu." loading="lazy">
+      <figcaption class="caption"><p class="caption__credit">Image: Faith Moosang and April Liu, <cite>Telltale</cite> · <a href="https://april-liu.com/573-2/" target="_blank" rel="noopener">april-liu.com</a></p></figcaption>
+    </figure>
+    </div>
+    <div class="pair c-full">
+      <div class="pair__text">
+        <h3 class="subhead">Bringing history to life</h3>
+        <div class="reporting"><p><cite>Telltale</cite> pushes technology to its limits, exploring what can and can’t be done. Liu and Moosang believe in the potential for <cite>Telltale</cite>’s format to be used as a model for archives and educational organizations, museums, cultural groups, and communities trying to keep their histories alive. Many of these histories are dying because they have been marginalized and are incredibly fragmented and Liu and Moosang’s solution is to let the audience personally live it out. <cite>Telltale</cite> meets the audience where they’re at simply by putting a character in their hands and giving them a sense of what it was like to be them.</p></div>
+      </div>
+      <figure class="telltale-image" data-speed="0.92">
+      <img src="media/telltale/589.webp" alt="An image from Telltale by Faith Moosang and April Liu." loading="lazy">
+      <figcaption class="caption"><p class="caption__credit">Image: Faith Moosang and April Liu, <cite>Telltale</cite> · <a href="https://april-liu.com/573-2/" target="_blank" rel="noopener">april-liu.com</a></p></figcaption>
+    </figure>
+    </div>
+    <div class="pair c-full pair--flip">
+      <div class="pair__text">
+        <h3 class="subhead">A personal connection to history</h3>
+        <div class="reporting"><p>Liu and Moosang hope to evoke in the audience a deep, personal connection to these histories. They have poured so much passion and care in creating <cite>Telltale</cite> and they hope that the audience would feel even a fraction of their excitement, curiosity and wonder when making these discoveries.</p></div>
+      </div>
+      <figure class="telltale-image" data-speed="1.08">
+      <img src="media/telltale/592.webp" alt="An image from Telltale by Faith Moosang and April Liu." loading="lazy">
+      <figcaption class="caption"><p class="caption__credit">Image: Faith Moosang and April Liu, <cite>Telltale</cite> · <a href="https://april-liu.com/573-2/" target="_blank" rel="noopener">april-liu.com</a></p></figcaption>
+    </figure>
+    </div>
     <p class="cards__label c-full">Where these images come from</p>
     <div class="cards c-full">
       
@@ -979,6 +1044,27 @@ document.querySelectorAll('.step').forEach((step) => {
   }, { rootMargin: '-45% 0px -45% 0px' });
   document.querySelectorAll('.step').forEach((st) => io.observe(st));
   go();                                                   // try straight away; most browsers will wait for a click
+})();
+
+/* ===== Process: scattered paragraphs settle into one column as they rise up the screen ===== */
+(() => {
+  const frags = [...document.querySelectorAll('.frag')]; if (!frags.length) return;
+  const desk = matchMedia('(min-width: 1024px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = !!new URLSearchParams(location.search).get('chapter');
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  let raf = 0;
+  const tick = () => {
+    raf = 0;
+    for (const f of frags) {
+      if (!desk.matches || calm.matches || still) { f.style.setProperty('--t', 1); continue; }
+      // scattered when its top is at the bottom of the screen, settled by the time it reaches 40% from the top
+      const top = f.getBoundingClientRect().top;
+      const t = Math.max(0, Math.min(1, (innerHeight - top) / (innerHeight * 0.6)));
+      f.style.setProperty('--t', ease(t).toFixed(3));
+    }
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); tick();
 })();
 
 /* ===== Text chips: the boat words appear one at a time ===== */
